@@ -94,7 +94,7 @@ $modules = array_merge([
 
 if(getenv('PHP_DEV_ENV') && isset($_GET['show_modules'])) {
     print '<pre>';
-    var_dump($modules);
+    var_export($modules);
     print '</pre>';
 }
 
