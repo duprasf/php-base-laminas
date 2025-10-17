@@ -220,7 +220,6 @@ class ApplicationSetupListener
         $view->setVariable('lang', $lang);
         $view->setVariable('supportedLang', $service->get('supportedLang'));
         $layout->setVariable('supportedLang', $service->get('supportedLang'));
-        $layout->setVariable('contentSecurityPolicy', $service->has('contentSecurityPolicy') ? $service->get('contentSecurityPolicy') : null);
     }
 
 

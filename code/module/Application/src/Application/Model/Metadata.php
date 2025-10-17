@@ -18,28 +18,33 @@ class Metadata extends ArrayObject
 
     public function __construct(array|object $array = [], int $flags = 0, string $iteratorClass = ArrayIterator::class) {
         if(!isset($array['contentSecurityPolicy'])) {
-            $array['contentSecurityPolicy']=[
-                "default-src",
-                "'self'",
-                "*.canada.ca",
-                "healthycanadians.gc.ca",
-                "canadiaensensante.gc.ca",
-                "code.jquery.com",
-                "ajax.googleapis.com",
-                "google.com",
-                "www.google.com",
-                "assets.adobedtm.com",
-                "www.google-analytics.com",
-                "ssl.google-analytics.com",
-                "www.googletagmanager.com",
-                "*.googleapis.com",
-                "cse.google.com",
-                "fonts.gstatic.com",
-                "use.fontawesome.com",
-                "netdna.bootstrapcdn.com",
-                "'unsafe-eval'",
-                "'unsafe-inline'",
-            ];
+            $array['contentSecurityPolicy']=
+                getExistingEnv("CONTENT_SECURITY_POLICY") ??
+                getExistingEnv("CSP") ??
+                [
+                    "default-src",
+                    "'self'",
+                    "*.canada.ca",
+                    "www.canada.ca",
+                    "healthycanadians.gc.ca",
+                    "canadiaensensante.gc.ca",
+                    "code.jquery.com",
+                    "ajax.googleapis.com",
+                    "google.com",
+                    "www.google.com",
+                    "assets.adobedtm.com",
+                    "www.google-analytics.com",
+                    "ssl.google-analytics.com",
+                    "www.googletagmanager.com",
+                    "*.googleapis.com",
+                    "cse.google.com",
+                    "fonts.gstatic.com",
+                    "use.fontawesome.com",
+                    "netdna.bootstrapcdn.com",
+                    "'unsafe-eval'",
+                    "'unsafe-inline'",
+                ]
+            ;
         }
         parent::__construct($array, $flags, $iteratorClass);
         $this->init();
