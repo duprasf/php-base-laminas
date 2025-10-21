@@ -19,7 +19,7 @@ RUN set -uex;
 RUN apt-get update -y
 RUN if test -f "/etc/apt/sources.list"; then sed -i "s@http://@https://@g" /etc/apt/sources.list; fi
 RUN if test -f "/etc/apt/sources.list.d/debian.sources"; then sed -i "s@http://@https://@g" /etc/apt/sources.list.d/debian.sources; fi
-RUN apt-get install -y ca-certificates curl gnupg; \
+RUN apt-get install -y ca-certificates curl gnupg cron; \
     mkdir -p /etc/apt/keyrings;
 
 # Set the working dir and copy all the code folder in the www folder
