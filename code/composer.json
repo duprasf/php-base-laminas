@@ -8,23 +8,25 @@
     "require": {
         "laminas/laminas-component-installer": "*",
         "laminas/laminas-development-mode": "*",
-        "laminas/laminas-log": "*",
         "laminas/laminas-mvc": "*",
         "laminas/laminas-cli": "*",
         "laminas/laminas-mvc-i18n": "*",
-        "laminas/laminas-mvc-plugins": "*",
         "laminas/laminas-session": "*",
         "laminas/laminas-di": "*",
         "laminas/laminas-loader": "*",
         "laminas/laminas-ldap": "*",
-        "laminas/laminas-crypt": "*",
+        "laminas/laminas-mvc-plugin-flashmessenger": "*",
         "psr/log": "*",
         "dompdf/dompdf": "*",
         "phpmailer/phpmailer": "*"
     },
+    "nolongerworking": {
+        "laminas/laminas-log": "*",
+        "laminas/laminas-crypt": "*",
+        "laminas/laminas-mvc-plugins": "*"
+    },
     "require-dev": {
         "laminas/laminas-test": "*",
-        "composer/class-map-generator": "*",
         "phpunit/phpunit": "*"
     },
     "autoload": {
