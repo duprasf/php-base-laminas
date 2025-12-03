@@ -36,7 +36,7 @@ COPY --from=node:23-slim /usr/local/bin /usr/local/bin
 COPY --from=node:23-slim /usr/local/lib/node_modules /usr/local/lib/node_modules
 
 # Install Gulp and the Gulp modules for PostCSS
-RUN npm install --global gulp-cli && npm install
+#RUN npm install --global gulp-cli && npm install
 
 # Install all the composer package including Zend Framework
 RUN composer update

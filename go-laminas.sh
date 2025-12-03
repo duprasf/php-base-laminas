@@ -11,8 +11,8 @@ then
 
     sed -i "s@display_errors = Off@display_errors = On@g" /usr/local/etc/php/conf.d/php.ini
 
-    echo "In dev environment, starting gulp"
-    gulp &
+    echo "In dev environment, starting gulp (gulp is DISABLED until npm attack is fixed)"
+    #gulp &
 
     echo 'alias phpunit="/var/www/vendor/bin/phpunit"' >> ~/.bashrc
 fi
