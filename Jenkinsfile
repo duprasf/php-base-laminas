@@ -140,6 +140,10 @@ pipeline {
                 docker rmi php-base-laminas:8.3${version}-mongodb
                 docker rmi php-base-laminas:8.3-mongodb
                 docker rmi php-base-laminas:latest-mongodb
+                docker rmi php-base-laminas:8.4
+                docker rmi php-base-laminas:8.4${version}
+                docker rmi php-base-laminas:8.4${version}-mongodb
+                docker rmi php-base-laminas:8.4-mongodb
             """
 
             script {

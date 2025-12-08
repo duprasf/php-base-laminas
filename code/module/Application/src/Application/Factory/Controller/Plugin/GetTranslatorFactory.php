@@ -21,7 +21,7 @@ class GetTranslatorFactory implements FactoryInterface
     *
     * @return \Laminas\Mvc\I18n\Translator
     */
-    public function __invoke(ContainerInterface $container, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
     {
         return new $requestedName($container->get('MvcTranslator'), $container->get('lang'));
     }

@@ -12,7 +12,7 @@ use UserAuth\Model\JWT;
 
 class OAuth2ServerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $obj = new $requestName();
         if(!$container->has('OAuth2ServerPDO')) {

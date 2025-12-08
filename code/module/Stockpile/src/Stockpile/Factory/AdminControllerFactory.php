@@ -12,7 +12,7 @@ use Stockpile\Model\MovedPage;
 
 class AdminControllerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $obj = new AdminController();
         $config = $container->get('config');

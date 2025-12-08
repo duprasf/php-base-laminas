@@ -40,6 +40,7 @@ class PublicAssetRoute extends Regex
         }
 
         $path = preg_replace('(/+$)', '', $match->getParam('path'));
+
         // if we see '..' in the path assume it is a bad request and exit
         if(strpos($path, '..') !== false) {
             return null;
@@ -105,6 +106,7 @@ class PublicAssetRoute extends Regex
         if(!isset($config['path'])) {
             return;
         }
+
         if(isset($config['whitelist'])) {
             $ext = strtolower(pathinfo($path, PATHINFO_EXTENSION));
             if(

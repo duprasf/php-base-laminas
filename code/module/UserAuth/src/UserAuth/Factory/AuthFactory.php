@@ -10,7 +10,7 @@ use UserAuth\Model\Auth;
 
 class AuthFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $obj = new $requestName();
         return $obj;

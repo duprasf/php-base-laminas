@@ -10,7 +10,7 @@ use OAuth\Model\OAuth2;
 
 class OAuth2ClientFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $obj = new $requestName();
         if(!$container->has('OAuth2ClientDBConnector')) {

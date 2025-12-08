@@ -32,12 +32,14 @@ class IndexController extends AbstractActionController
         $view->setVariable('lang', $this->params('lang'));
 
         $view->setVariable('metadata', $this->getMetadata());
-        $view->setVariable('breadcrumbItems', new Breadcrumbs([
+        $breadcrumbObj=$this->getBreadcrumbObj();
+        $breadcrumbObj->addBreadcrumbs([
             [
                 'href'=>'http://canada.ca/'.$this->getTranslator()->getLang(),
                 'title' => 'Canada.ca'
             ],
-        ]));
+        ]);
+        $view->setVariable('breadcrumbItems', $breadcrumbObj);
         $view->setVariable('page', $this->getMetadata());
 
         return $view;
@@ -54,5 +56,21 @@ class IndexController extends AbstractActionController
             }
         }
         return $this->redirect()->toUrl($this->params('newLocation'))->setStatusCode(302);
+    }
+
+    private $breadcrumbObj;
+    /**
+    * @param Breadcrumbs $obj
+    * @return IndexController
+    */
+    public function setBreadcrumbObj(Breadcrumbs $obj) : self
+    {
+        $this->breadcrumbObj=$obj;
+        return $this;
+    }
+
+    protected function getBreadcrumbObj() : Breadcrumbs
+    {
+        return $this->breadcrumbObj;
     }
 }

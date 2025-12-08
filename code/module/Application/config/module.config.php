@@ -93,6 +93,7 @@ $return = [
             "GcNotify" => GcNotify::class,
             'metadataBuilder' => Model\MetadataBuilder::class,
             'sessionManager' => Model\SessionManager::class,
+            'breadcrumbs' => Model\Breadcrumbs::class,
         ],
         'factories' => [
             SessionManager::class => Factory\SessionManagerFactory::class,
@@ -108,9 +109,7 @@ $return = [
             Listener\ApplicationSetupListener::class => Factory\Listener\ApplicationSetupListenerFactory::class,
             Model\PHPMailerWrapper::class => Factory\PHPMailerWrapperFactory::class,
             Model\LaminasEmail::class => Factory\LaminasEmailFactory::class,
-        ],
-        'invokables' => [
-            'breadcrumbs' => Model\Breadcrumbs::class,
+            Model\Breadcrumbs::class => Factory\BreadcrumbsFactory::class,
         ],
     ],
     'listeners' => [

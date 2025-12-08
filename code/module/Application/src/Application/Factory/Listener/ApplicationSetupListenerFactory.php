@@ -11,7 +11,7 @@ use Laminas\Http\PhpEnvironment\Request;
 
 class ApplicationSetupListenerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $obj = new $requestName();
         $sessionManager=$container->get('sessionManager');

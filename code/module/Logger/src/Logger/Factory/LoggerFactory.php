@@ -22,7 +22,7 @@ use Logger\Model\FileLogger;
 */
 class LoggerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $pdo = $container->get('pdoLogger');
         $path = $container->get('fileLogger');

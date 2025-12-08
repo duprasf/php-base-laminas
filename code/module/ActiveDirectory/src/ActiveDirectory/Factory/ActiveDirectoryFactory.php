@@ -12,7 +12,7 @@ use Laminas\Ldap\Ldap;
 
 class ActiveDirectoryFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         // The factory created the object to be returned
         $obj = new ActiveDirectory();

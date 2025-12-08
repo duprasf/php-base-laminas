@@ -9,7 +9,7 @@ use Laminas\ServiceManager\Factory\FactoryInterface;
 
 class UserAuthListenerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $obj = new $requestName();
         $obj->setHeadScript($container->get('ViewHelperManager')->get('headScript'));

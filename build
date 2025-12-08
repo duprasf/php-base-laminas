@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
-docker build -t php-base-laminas:latest -f dockerfile83 .
-docker build -t php-base-laminas:latest-mongodb -f dockerfile83-mongodb .
+docker build -t php-base-laminas:8.4 -f dockerfile84 .
+docker build -t php-base-laminas:8.4-mongodb -f dockerfile84-mongodb .

@@ -13,7 +13,7 @@ use Application\Model\Metadata;
 
 class CommonMetadataFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
     {
         $obj = new $requestedName();
         $obj->setLang($container->get('lang'));

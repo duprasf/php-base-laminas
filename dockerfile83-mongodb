@@ -1,4 +1,4 @@
-FROM jack.hc-sc.gc.ca/php/php-base:8.3-mongodb
+FROM artifactory.devops.hc-sc.gc.ca/php/php-base:8.3-mongodb
 
 LABEL title='Laminas framework with npm/gulp. Apps goes in /apps/'
 LABEL author='Web/Mobile Team (imsd.web-dsgi@hc-sc.gc.ca)'
@@ -54,4 +54,6 @@ RUN rm -rf /var/lib/apt/lists/*
 
 # Copy and make go-laminas the entry point of the container.
 COPY --chmod=774 go-laminas.sh /go-laminas.sh
+RUN sed -i 's@\r@@g' /go-laminas.sh
+
 ENTRYPOINT ["/go-laminas.sh"]

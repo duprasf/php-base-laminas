@@ -10,7 +10,7 @@ use OAuth\Model\OAuth2;
 
 class OAuthSetupListenerFactory implements FactoryInterface
 {
-    public function __invoke(ContainerInterface $container, $requestName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestName, ?array $options = null)
     {
         $obj = new $requestName();
         $obj->setRouter($container->get('router'));
