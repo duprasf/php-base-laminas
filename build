@@ -1,4 +1,26 @@
 #!/usr/bin/env bash
+DOCKER_BUILDKIT=1
 
-docker build -t php-base-laminas:8.4 -f dockerfile84 .
-docker build -t php-base-laminas:8.4-mongodb -f dockerfile84-mongodb .
+args=("$@")
+args+=(php83)
+
+for this in "${args[@]}"
+do
+    case "$this" in
+        php82 | --php82)
+            docker build -t php-base-laminas:8.2 -f dockerfile82 .
+            docker build -t php-base-laminas:8.2-mongodb -f dockerfile82-mongodb .
+            ;;
+        php83 | --php83)
+            docker build -t php-base-laminas:8.3 -f dockerfile83 .
+            docker build -t php-base-laminas:8.3-mongodb -f dockerfile83-mongodb .
+            ;;
+        php84 | --php84)
+            docker build -t php-base-laminas:8.4 -f dockerfile84 .
+            docker build -t php-base-laminas:8.4-mongodb -f dockerfile84-mongodb .
+            ;;
+        *)
+            echo "argument ${this} is unknown"
+            ;;
+    esac
+done
