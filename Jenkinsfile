@@ -19,7 +19,7 @@ pipeline {
     }
 
     environment {
-        containerRegistry='jack.hc-sc.gc.ca'
+        containerRegistry='artifactory.devops.hc-sc.gc.ca'
     }
 
     stages {
