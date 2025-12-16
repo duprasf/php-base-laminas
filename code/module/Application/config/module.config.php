@@ -65,6 +65,7 @@ $return = [
     'controller_plugins' => [
         'invokables' => [
             Controller\Plugin\SetApiResponseHeaders::class => Controller\Plugin\SetApiResponseHeaders::class,
+            Controller\Plugin\ValidateSignedData::class => Controller\Plugin\ValidateSignedData::class,
         ],
         'factories' => [
             Controller\Plugin\CommonMetadata::class => Factory\Controller\Plugin\CommonMetadataFactory::class,
@@ -86,6 +87,7 @@ $return = [
             'returnCommonApiVariable' => Controller\Plugin\CommonApiReturn::class,
             'returnApiException' => Controller\Plugin\CommonApiExceptionReturn::class,
             'returnApiError' => Controller\Plugin\CommonApiExceptionReturn::class,
+            'validateSignedData' => Controller\Plugin\ValidateSignedData::class,
         ],
     ],
     'service_manager' => [
