@@ -17,6 +17,7 @@
         "laminas/laminas-ldap": "*",
         "laminas/laminas-mvc-plugin-flashmessenger": "*",
         "laminas/laminas-filter": "*",
+        "laminas/laminas-authentication": "*",
         "psr/log": "*",
         "dompdf/dompdf": "*",
         "phpmailer/phpmailer": "*"
