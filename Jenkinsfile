@@ -3,9 +3,13 @@
  *
  */
 
+@Library('devops-ea-shared-lib') _
+
+buildAgent = create_agent(team: "wbt")
+
 pipeline {
     agent {
-        label 'DockerV1'
+        label "${buildAgent.agentName}"
     }
 
     options {
@@ -133,18 +137,6 @@ pipeline {
                     [pattern: '.gitignore', type: 'INCLUDE']
                 ]
             )
-            sh """
-                docker rmi php-base-laminas:8.3
-                docker rmi php-base-laminas:8.3${version}
-                docker rmi php-base-laminas:latest
-                docker rmi php-base-laminas:8.3${version}-mongodb
-                docker rmi php-base-laminas:8.3-mongodb
-                docker rmi php-base-laminas:latest-mongodb
-                docker rmi php-base-laminas:8.4
-                docker rmi php-base-laminas:8.4${version}
-                docker rmi php-base-laminas:8.4${version}-mongodb
-                docker rmi php-base-laminas:8.4-mongodb
-            """
 
             script {
                 resultString = "None"
@@ -173,6 +165,8 @@ pipeline {
                     id -> jiraComment body: "*Build Result ${resultString}* appmeta: ${version} [Details|${env.BUILD_URL}]", issueKey: id
                 }
             }
+
+            destroy_agent(buildAgent)
         }
     }
 }
