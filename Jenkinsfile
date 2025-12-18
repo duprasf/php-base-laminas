@@ -95,32 +95,15 @@ pipeline {
                         docker build --pull -t php-base-laminas:8.4${version}-mongodb -t php-base-laminas:8.4-mongodb -f dockerfile84-mongodb .
                         docker tag php-base-laminas:8.4${version}-mongodb ${containerRegistry}/php/php-base-laminas:8.4${version}-mongodb
                         docker tag php-base-laminas:8.4-mongodb ${containerRegistry}/php/php-base-laminas:8.4-mongodb
+
+
+                        docker push ${containerRegistry}/php/php-base-laminas:8.3
+                        docker push ${containerRegistry}/php/php-base-laminas:8.3-mongodb
+                        docker push ${containerRegistry}/php/php-base-laminas:8.4
+                        docker push ${containerRegistry}/php/php-base-laminas:8.4-mongodb
+                        docker push ${containerRegistry}/php/php-base-laminas:latest
+                        docker push ${containerRegistry}/php/php-base-laminas:latest-mongodb
                     """
-                }
-                script {
-                    def buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.3", 'docker-local'
-                    buildInfo.append buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.3${version}", 'docker-local'
-                    buildInfo.append buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.3-mongodb", 'docker-local'
-                    buildInfo.append buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.3${version}-mongodb", 'docker-local'
-                    buildInfo.append buildInfoTemp
-
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.4", 'docker-local'
-                    buildInfo.append buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.4${version}", 'docker-local'
-                    buildInfo.append buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.4-mongodb", 'docker-local'
-                    buildInfo.append buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:8.4${version}-mongodb", 'docker-local'
-                    buildInfo.append buildInfoTemp
-
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:latest", 'docker-local'
-                    buildInfo.append buildInfoTemp
-                    buildInfoTemp = artifactoryDocker.push "${containerRegistry}/php/php-base-laminas:latest-mongodb", 'docker-local'
-                    buildInfo.append buildInfoTemp
                 }
             }
         }
