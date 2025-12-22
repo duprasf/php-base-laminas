@@ -111,16 +111,6 @@ pipeline {
 
     post {
         always {
-            // Clean after build
-            cleanWs(cleanWhenNotBuilt: true,
-                deleteDirs: true,
-                disableDeferredWipeout: true,
-                notFailBuild: true,
-                patterns: [
-                    [pattern: '.gitignore', type: 'INCLUDE']
-                ]
-            )
-
             script {
                 resultString = "None"
             }
