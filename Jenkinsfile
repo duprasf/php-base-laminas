@@ -96,11 +96,21 @@ pipeline {
                         docker tag php-base-laminas:8.4${version}-mongodb ${containerRegistry}/php/php-base-laminas:8.4${version}-mongodb
                         docker tag php-base-laminas:8.4-mongodb ${containerRegistry}/php/php-base-laminas:8.4-mongodb
 
+                        docker build --pull -t php-base-laminas:8.5${version} -t php-base-laminas:8.5 -f dockerfile85 .
+                        docker tag php-base-laminas:8.5 ${containerRegistry}/php/php-base-laminas:8.5
+                        docker tag php-base-laminas:8.5${version} ${containerRegistry}/php/php-base-laminas:8.5${version}
+
+                        docker build --pull -t php-base-laminas:8.5${version}-mongodb -t php-base-laminas:8.5-mongodb -f dockerfile85-mongodb .
+                        docker tag php-base-laminas:8.5${version}-mongodb ${containerRegistry}/php/php-base-laminas:8.5${version}-mongodb
+                        docker tag php-base-laminas:8.5-mongodb ${containerRegistry}/php/php-base-laminas:8.5-mongodb
+
 
                         docker push ${containerRegistry}/php/php-base-laminas:8.3
                         docker push ${containerRegistry}/php/php-base-laminas:8.3-mongodb
                         docker push ${containerRegistry}/php/php-base-laminas:8.4
                         docker push ${containerRegistry}/php/php-base-laminas:8.4-mongodb
+                        docker push ${containerRegistry}/php/php-base-laminas:8.5
+                        docker push ${containerRegistry}/php/php-base-laminas:8.5-mongodb
                         docker push ${containerRegistry}/php/php-base-laminas:latest
                         docker push ${containerRegistry}/php/php-base-laminas:latest-mongodb
                     """
