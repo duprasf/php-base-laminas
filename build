@@ -19,6 +19,10 @@ do
             docker build -t php-base-laminas:8.4 -f dockerfile84 .
             docker build -t php-base-laminas:8.4-mongodb -f dockerfile84-mongodb .
             ;;
+        php85 | --php85)
+            docker build -t php-base-laminas:8.5 -f dockerfile85 .
+            docker build -t php-base-laminas:8.5-mongodb -f dockerfile85-mongodb .
+            ;;
         *)
             echo "argument ${this} is unknown"
             ;;
